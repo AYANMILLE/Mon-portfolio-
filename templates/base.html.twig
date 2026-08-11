@@ -25,34 +25,36 @@
 
 
 
-        {% block javascripts %}
+    {% block javascripts %}
 
-         <script src="{{asset('js/bootstrap.min.js')}}"></script>
+    <script src="{{ asset('js/bootstrap.bundle.min.js') }}"></script>
 
-         <script class="">  
-// --- Changement de style de la Navbar au Scroll ---
-      window.addEventListener('scroll', () => {
-        const navbar = document.querySelector('.navbar');
-        if (window.scrollY > 50) {
-          navbar.classList.add('navbar-scrolled');
-        } else {
-          navbar.classList.remove('navbar-scrolled');
-        }
-      });</script>
+    <script>
+        // Changement de style de la navbar au scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+
+            if (navbar) {
+                if (window.scrollY > 50) {
+                    navbar.classList.add('navbar-scrolled');
+                } else {
+                    navbar.classList.remove('navbar-scrolled');
+                }
+            }
+        });
+    </script>
 
     <script src="https://unpkg.com/aos@next/dist/aos.js"></script>
+
     <script>
-      // Initialisation rapide et sécurisée
-      AOS.init({
-        duration: 800 /* Durée de l'animation en ms */,
-        once: true /* L'animation ne se joue qu'une fois */,
-        offset: 100 /* Déclenchement à 100px du bas */,
-      });
+        AOS.init({
+            duration: 800,
+            once: true,
+            offset: 100
+        });
     </script>
-      <!-- <script src="https://cdn.jsdelivr.net/npm/idiomorph"></script>
-        <script src="https://cdn.jsdelivr.net/npm/frankenphp-hot-reload/+esm" type="module"></script> -->
-            
-        {% endblock %}
+
+{% endblock %}
        
     </head>
 
@@ -101,7 +103,7 @@
         
         
         
-        <!-- Footer Minimaliste avec Animated Background -->
+    <!-- Footer Minimaliste avec Animated Background -->
     <footer class="minimal-footer py-4">
       <div class="container text-center">
         <p class="copyright text-white-50 small mb-0 fw-medium">

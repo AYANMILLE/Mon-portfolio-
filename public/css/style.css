@@ -1,0 +1,712 @@
+/* --- Global Variables & Theme Config --- */
+:root {
+    --bg-dark: #0a0f1d;
+    --bg-card: #131b2e;
+    --bg-card-hover: #1a243d;
+    --primary-accent: #6366f1;
+    --secondary-accent: #06b6d4;
+    --text-main: #f8fafc;
+    --text-muted: #94a3b8;
+    --border-color: rgba(255, 255, 255, 0.08);
+}
+
+html,
+body {
+    scroll-behavior: smooth;
+    font-family: "Plus Jakarta Sans", sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+section {
+    scroll-margin-top: 80px;
+}
+
+/* --- Utility Classes --- */
+.text-accent {
+    color: var(--secondary-accent);
+}
+
+.gradient-text {
+    background: linear-gradient(
+        135deg,
+        var(--primary-accent),
+        var(--secondary-accent)
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.bg-soft-accent {
+    background: rgba(99, 102, 241, 0.15);
+    color: var(--primary-accent);
+    border: 1px solid rgba(99, 102, 241, 0.3);
+}
+
+.border-card {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+/* --- Buttons --- */
+.btn-gradient {
+    background: linear-gradient(
+        135deg,
+        var(--primary-accent),
+        var(--secondary-accent)
+    );
+    color: #fff;
+    border: none;
+    font-weight: 600;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(99, 102, 241, 0.3);
+    transition: all 0.3s ease;
+}
+
+.btn-gradient:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 25px rgba(6, 182, 212, 0.4);
+    color: #fff;
+}
+
+.btn-outline-custom {
+    background: transparent;
+    color: var(--text-main);
+    border: 1px solid var(--border-color);
+    border-radius: 12px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.btn-outline-custom:hover {
+    background: rgba(255, 255, 255, 0.05);
+    color: var(--text-main);
+    border-color: var(--text-muted);
+}
+
+.navbar {
+    background: transparent !important;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom: none;
+    padding: 24px 0;
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1030;
+    transition:
+        background-color 0.4s ease,
+        box-shadow 0.4s ease,
+        padding 0.4s ease;
+}
+
+/* Quand on quitte le Hero */
+.navbar.navbar-scrolled {
+    background-color: rgb(6, 42, 75) !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    padding: 16px 0;
+}
+
+/* Style des liens du menu */
+.nav-link {
+    color: #f8fafc !important;
+    font-weight: 500;
+    padding: 8px 16px !important;
+    border-radius: 8px;
+    transition: all 0.3s ease;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.6); /* Rend les textes bien lisibles sur les images */
+}
+
+.nav-link:hover {
+    background: rgba(255, 255, 255, 0.1);
+}
+
+.nav-cta {
+    background: rgba(138, 140, 226, 0.2) !important;
+    color: #ffffff !important;
+    border: 1px solid;
+    transition: 0.5s;
+}
+
+.nav-cta:hover {
+    background: transparent !important;
+    box-shadow: 0 0 15px rgba(99, 102, 241, 0.5);
+    transform: scaleY(1.1);
+}
+
+/* --- Section Hero (Englobe le menu) --- */
+.section1 {
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #0a0f1d;
+    padding-top: 80px; /* Espace pour ne pas que le texte touche le menu */
+}
+
+.section1 .btn-project {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 28px;
+    background: linear-gradient(135deg, #3f3f46 0%, #18181b 100%);
+    color: #f4f4f5;
+    font-weight: 600;
+    font-size: 0.95rem;
+    border: none;
+    border-radius: 12px;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
+}
+
+.section1 .btn-project:hover {
+    background: linear-gradient(135deg, #52525b 0%, #27272a 100%);
+    color: #ffffff;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+}
+
+/* Diaporama d'images */
+.hero-bg-slideshow {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+    pointer-events: none;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    /* Assombrit légèrement l'image elle-même pour préserver le contraste */
+    filter: brightness(0.65) contrast(1.1);
+    animation: slideAnimation 18s infinite ease-in-out;
+}
+
+/* Image 1 : Setup / Workspace */
+.slide-1 {
+    background-image: url("../images/slide6.jfif");
+    animation-delay: 0s;
+}
+
+/* Image 2 : Code & Interface UI */
+.slide-2 {
+    background-image: url("https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1920&auto=format&fit=crop");
+    animation-delay: 6s;
+}
+
+/* Image 3 : Web Design & Workspace Minimaliste */
+.slide-3 {
+    background-image: url("../images/slide9.jfif");
+    animation-delay: 12s;
+}
+
+@keyframes slideAnimation {
+    0% {
+        opacity: 0;
+        transform: scale(1);
+    }
+    8% {
+        opacity: 0.7; /* Images beaucoup plus visibles */
+    }
+    33% {
+        opacity: 0.7;
+        transform: scale(1.08);
+    }
+    41% {
+        opacity: 0;
+        transform: scale(1.12);
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+/* Calque overlay très léger juste pour adoucir les bords */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+        circle at center,
+        rgba(10, 15, 29, 0.2) 0%,
+        rgba(10, 15, 29, 0.65) 100%
+    );
+    z-index: 2;
+    pointer-events: none;
+}
+
+/* Cercles lumineux en arrière-plan */
+.orbit-glow {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(90px);
+    z-index: 3;
+    pointer-events: none;
+    animation: orbitMove 12s infinite alternate ease-in-out;
+}
+
+.glow-1 {
+    width: 400px;
+    height: 400px;
+    background: rgba(99, 102, 241, 0.25);
+    top: 15%;
+    left: 15%;
+}
+
+.glow-2 {
+    width: 350px;
+    height: 350px;
+    background: rgba(6, 182, 212, 0.2);
+    bottom: 15%;
+    right: 15%;
+    animation-delay: -6s;
+}
+
+@keyframes orbitMove {
+    0% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(50px, -30px) scale(1.1);
+    }
+    100% {
+        transform: translate(-30px, 40px) scale(0.95);
+    }
+}
+
+/* --- Contenu & Textes Haute Lisibilité --- */
+.content {
+    position: relative;
+    z-index: 10;
+}
+
+.title1 {
+    color: #ffffff !important;
+    font-weight: 800;
+    /* Ombres prononcées pour détacher le texte de l'image claires */
+    text-shadow:
+        0 2px 10px rgba(0, 0, 0, 0.9),
+        0 4px 25px rgba(0, 0, 0, 0.8);
+}
+
+.para1 {
+    color: #f1f5f9 !important;
+    font-weight: 500;
+    text-shadow:
+        0 2px 8px rgba(0, 0, 0, 0.9),
+        0 4px 16px rgba(0, 0, 0, 0.8);
+}
+
+/* Badges & Boutons */
+.badge {
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+}
+
+.btn-gradient,
+.btn-outline-custom {
+    position: relative;
+    z-index: 11;
+    cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* --- Section About (Fond Blanc) --- */
+.section2 {
+    background-color: aliceblue;
+    color: #0f172a;
+}
+
+/* En-tête */
+.pill-tag {
+    background: #e0e7ff;
+    color: #4338ca;
+    font-size: 0.85rem;
+    font-weight: 700;
+    padding: 6px 16px;
+    border-radius: 30px;
+    text-uppercase: uppercase;
+}
+
+.text-highlight {
+    background: linear-gradient(120deg, #6366f1 0%, #06b6d4 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* --- TÉLÉCOMMANDE DE L'IMAGE (Large & Impressionnante) --- */
+.about-img-box {
+    width: 100%;
+}
+
+.about-big-img {
+    width: 100% !important; /* Force l'image à occuper TOUTE la largeur de son bloc */
+    height: 520px; /* Hauteur généreuse pour un effet visuel fort */
+    /* Préserve les proportions de l'image sans la déformer */
+    border-radius: 24px; /* Bords bien arrondis et modernes */
+    border: 6px solid #ffffff;
+    transition:
+        transform 0.4s ease,
+        box-shadow 0.4s ease;
+}
+
+.about-big-img:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12) !important;
+}
+
+/* Badges Technologies */
+.tech-pill {
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    color: #334155;
+    padding: 10px 18px;
+    border-radius: 20px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    transition: all 0.25s ease;
+}
+
+.tech-pill:hover {
+    background: #ffffff;
+    border-color: #6366f1;
+    color: #4f46e5;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.12);
+}
+
+/* --- Cartes Statistiques Bleu Clair Élégantes --- */
+.stat-card-blue {
+    background-color: #f0f7ff; /* Bleu clair très doux et moderne */
+    border: 1px solid #d0e3ff; /* Bordure bleue assortie */
+    box-shadow: 0 10px 20px -5px;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    border-radius: 20px;
+}
+
+.stat-card-blue:hover {
+    background-color: #e5f1ff; /* Accentuation légère au survol */
+    transform: translateY(-4px);
+    box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.15);
+}
+
+/* Bulle d'Icône */
+.stat-icon-wrapper {
+    width: 52px;
+    height: 52px;
+    background-color: #ffffff;
+    color: #0c3fad; /* Bleu intense pour l'icône */
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.35rem;
+    box-shadow: 0 4px 10px rgba(37, 99, 235, 0.1);
+}
+
+/* Typographie des Chiffres */
+.stat-number {
+    color: #0f172a;
+    font-size: 1.85rem;
+    letter-spacing: -0.5px;
+    line-height: 1.1;
+    font-weight: bold;
+}
+
+/* Typographie des Libellés */
+.stat-label {
+    color: #475569;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-uppercase: uppercase;
+    letter-spacing: 0.6px;
+}
+
+/* --- Section Services --- */
+.section-services {
+    background-color: #ffffff;
+}
+
+/* Cartes de Services Standard */
+.service-card {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.service-card:hover {
+    background-color: #ffffff;
+    transform: translateY(-6px);
+    border-color: #cbd5e1;
+    box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.08);
+}
+
+/* Carte Mise en Avant (Milieu) */
+.service-card-featured {
+    background-color: #ffffff;
+    border: 2px solid #0f172a;
+    box-shadow: 0 15px 35px -10px rgba(15, 23, 42, 0.08);
+}
+
+.service-card-featured:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+}
+
+/* Bulle d'Icône */
+.service-icon-wrapper {
+    width: 60px;
+    height: 60px;
+    background-color: #e0e7ff;
+    color: #4338ca;
+    border-radius: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.featured-icon-bg {
+    background-color: #0f172a;
+    color: #ffffff;
+}
+
+.service-card:hover .service-icon-wrapper {
+    transform: scale(1.08);
+}
+
+/* Liste à Puces */
+.service-list li {
+    font-size: 0.9rem;
+    color: #475569;
+    margin-bottom: 8px;
+    font-weight: 500;
+}
+
+/* Lien d'Action */
+.service-link {
+    color: #0f172a;
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.25s ease;
+}
+
+.service-link i {
+    transition: transform 0.25s ease;
+    display: inline-block;
+}
+
+.service-card:hover .service-link {
+    color: #4f46e5;
+}
+
+.service-card:hover .service-link i {
+    transform: translateX(5px);
+}
+
+/* Badge Carte Populaire */
+.badge-popular {
+    background-color: #0f172a;
+    color: #ffffff;
+    font-size: 0.7rem;
+    font-weight: 700;
+    text-uppercase: uppercase;
+    letter-spacing: 1px;
+    padding: 6px 16px;
+    border-radius: 20px;
+}
+
+/* --- Section Projects --- */
+.section-projects {
+    background-color: aliceblue; /* Fond gris très clair pour séparer de Services */
+}
+
+.project-card {
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.03);
+    transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.project-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.08);
+    border-color: #cbd5e1;
+}
+
+/* Image & Zoom sur Hover */
+.project-img-wrapper {
+    height: 220px;
+}
+
+.project-img {
+    height: 100%;
+    transition: transform 0.5s ease;
+}
+
+.project-card:hover .project-img {
+    transform: scale(1.08);
+}
+
+/* Overlay sombre au survol */
+.project-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(15, 23, 42, 0.75);
+    backdrop-filter: blur(4px);
+    opacity: 0;
+    transition: opacity 0.35s ease;
+}
+
+.project-card:hover .project-overlay {
+    opacity: 1;
+}
+
+/* Boutons d'action dans l'overlay */
+.project-action-btn {
+    width: 45px;
+    height: 45px;
+    background-color: #ffffff;
+    color: #0f172a;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    transform: translateY(15px);
+}
+
+.project-card:hover .project-action-btn {
+    transform: translateY(0);
+}
+
+.project-action-btn:hover {
+    background-color: #4f46e5;
+    color: #ffffff;
+}
+
+/* Catégorie & Badges Tech */
+.project-category {
+    color: #4f46e5;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-uppercase: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.mini-tech-badge {
+    background-color: #f1f5f9;
+    color: #475569;
+    font-size: 0.75rem;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 12px;
+    border: 1px solid #e2e8f0;
+}
+
+/* --- Contact Section --- */
+.contact-info {
+    background: linear-gradient(135deg, #131b2e 0%, #1e1b4b 100%);
+    border: 1px solid var(--border-color);
+    border-radius: 10px;
+}
+
+.icon-circle {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--secondary-accent);
+}
+
+.custom-input {
+    background-color: var(--bg-dark);
+    border: 1px solid var(--border-color);
+    color: var(--text-main);
+    border-radius: 10px;
+    padding: 12px 16px;
+}
+
+.custom-input:focus {
+    background-color: var(--bg-dark);
+    border-color: var(--primary-accent);
+    color: var(--text-main);
+    box-shadow: 0 0 0 0.25rem rgba(99, 102, 241, 0.25);
+}
+
+.custom-input::placeholder {
+    color: var(--text-muted);
+}
+
+/* --- Footer Minimaliste avec Background Animé --- */
+.minimal-footer {
+    /* Arrière-plan dégradé animé dynamique */
+    background: linear-gradient(-45deg, #0f172a, #1e1b4b, #311042, #0a0f1d);
+    background-size: 400% 400%;
+    animation: footerGradient 12s ease infinite;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    position: relative;
+    overflow: hidden;
+}
+
+/* Animation fluide du gradient */
+@keyframes footerGradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Accentuation de couleur pour le nom */
+.minimal-footer .text-accent {
+    color: #818cf8;
+}
+
+.social-btn {
+    width: 40px;
+    height: 40px;
+    background: rgba(255, 255, 255, 0.05);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-main);
+    text-decoration: none;
+    border: 1px solid var(--border-color);
+    transition: all 0.3s ease;
+}
+
+.social-btn:hover {
+    background: var(--primary-accent);
+    color: #fff;
+    transform: translateY(-3px);
+}
+
+/* smooth scrolling */
